@@ -1,0 +1,32 @@
+// Public template. For your own deployment copy this to wrangler.local.jsonc (gitignored),
+// fill in the vars and routes, and deploy with: npx wrangler deploy -c wrangler.local.jsonc
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "slack-ai",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  // fetch_redirect_error: the MCP client's HTTP transport asks fetch to error on redirects.
+  "compatibility_flags": ["nodejs_compat", "fetch_redirect_error"],
+  "workers_dev": true,
+  "observability": { "logs": { "enabled": true } },
+  // Model turns wait on network almost all the time; this is headroom for long tool loops.
+  "limits": { "cpu_ms": 300000 },
+  "durable_objects": {
+    "bindings": [
+      { "name": "HUB", "class_name": "Hub" },
+      { "name": "THREADS", "class_name": "ThreadAgent" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Hub", "ThreadAgent"] }],
+  "vars": {
+    // Serve everything under a path, e.g. "/ai" when sharing a hostname with another Worker. Empty = root.
+    "BASE_PATH": "",
+    // Cloudflare Access protects the admin page. Both are required; the Worker refuses admin requests without them.
+    // ACCESS_AUD can list several Access apps' audience tags, comma-separated.
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": "",
+    // Optional tab bar linking sibling admin pages: "Name=https://url,Other=https://url".
+    "SIBLING_ADMINS": ""
+  }
+  // Secret, set with: npx wrangler secret put ENCRYPTION_KEY  (32 random bytes, base64: openssl rand -base64 32)
+}
