@@ -91,6 +91,8 @@ export function adminPage(o: AdminPageOptions): string {
   .row input.sm { flex: 0 1 110px; }
   label.f { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 600; flex: 1 1 160px; }
   label.f.sm { flex: 0 1 120px; }
+  /* Inside a stacked label the row's flex sizes would apply to height, so reset them. */
+  label.f input, label.f select, label.f textarea { flex: none; width: 100%; }
   .actions { display: flex; gap: 6px; flex-wrap: wrap; }
   .panel { margin-top: 12px; padding: 14px 16px; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--card)); border-radius: 10px; }
   .panel ol { margin: 6px 0 12px; padding-left: 20px; }
