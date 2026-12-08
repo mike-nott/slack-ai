@@ -31,7 +31,7 @@ Slack ──events──▶ Worker ──▶ Hub (Durable Object: bots, settings
 
 ## Setting up
 
-See [docs/SETUP.md](docs/SETUP.md). In short: deploy the Worker, protect the admin page with Cloudflare Access, then add each bot on the admin page. It generates the Slack app for you.
+See [docs/SETUP.md](docs/SETUP.md). In short: deploy the Worker, protect the admin page with Cloudflare Access, add your providers' API keys, then add each bot on the admin page. It generates each bot's Slack app for you.
 
 ## Development
 
