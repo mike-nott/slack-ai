@@ -160,6 +160,8 @@ export async function runTurn(args: {
         model,
         instructions,
         messages: [...messages, ...(result.response?.messages ?? []), { role: "user", content: GRACE }],
+        // Claude rejects replayed thinking if the tool list changes, so keep it and forbid calls.
+        ...(bot.provider === "anthropic" ? { tools, toolChoice: "none" as const } : {}),
         providerOptions,
         maxRetries: 2,
         abortSignal: args.abortSignal,

@@ -75,7 +75,7 @@ export async function setup() {
   await core.saveProvider({ name: "google", api_key: "key-google" });
   await core.saveProvider({ name: "openai", api_key: "key-openai" });
   for (const [slug, provider, model] of [
-    ["opus", "anthropic", "claude-opus-5-5"],
+    ["opus", "anthropic", "claude-opus-5-6"],
     ["neon", "google", "gemini-4-neon"],
     ["sol", "openai", "gpt-6.2-sol"],
   ]) {

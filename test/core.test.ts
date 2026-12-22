@@ -141,7 +141,7 @@ describe("routing", () => {
     await core.saveBot({ slug: "opus", monthly_cap: 1 });
     const env = envelope({ text: "<@UOPUS> hi" });
     await core.handleEvent("opus", env);
-    await core.onTurnDone(report(turns.jobs[0], { cost: 1.5 }), "claude-opus-5-5");
+    await core.onTurnDone(report(turns.jobs[0], { cost: 1.5 }), "claude-opus-5-6");
     await core.handleEvent("opus", envelope({ text: "<@UOPUS> again" }));
     expect(turns.jobs).toHaveLength(1);
     expect(slack.named("chat.postMessage").at(-1)!.args.text).toMatch(/monthly spending cap/);
@@ -150,10 +150,10 @@ describe("routing", () => {
   it("answers 'costs' in a DM with this month's spend", async () => {
     const { core, turns, slack } = await setup();
     await core.handleEvent("opus", envelope({ text: "<@UOPUS> hi" }));
-    await core.onTurnDone(report(turns.jobs[0], { cost: 0.25 }), "claude-opus-5-5");
+    await core.onTurnDone(report(turns.jobs[0], { cost: 0.25 }), "claude-opus-5-6");
     await core.handleEvent("sol", envelope({ channel: "D9", channel_type: "im", text: "costs" }));
     const text = slack.named("chat.postMessage").at(-1)!.args.text as string;
-    expect(text).toMatch(/\*opus\* \(claude-opus-5-5\): \$0\.25 this month/);
+    expect(text).toMatch(/\*opus\* \(claude-opus-5-6\): \$0\.25 this month/);
     expect(text).toMatch(/Total: \$0\.25/);
     expect(turns.jobs).toHaveLength(1);
   });
@@ -164,7 +164,7 @@ describe("bot to bot", () => {
     const { core, turns } = await setup();
     await core.handleEvent("opus", envelope({ text: "<@UOPUS> ask neon too" }));
     const r = report(turns.jobs[0], { text: "<@UNEON> what do you think?" });
-    await core.onTurnDone(r, "claude-opus-5-5");
+    await core.onTurnDone(r, "claude-opus-5-6");
     expect(turns.jobs[1]).toMatchObject({ slug: "neon", cutoffTs: r.replyTs, user: "opus" });
   });
 

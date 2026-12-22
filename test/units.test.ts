@@ -11,7 +11,7 @@ import { adminPage } from "../src/admin/page";
 
 describe("pricing", () => {
   it("bills cached and cache-written input at their own rates", () => {
-    const p = defaultPrices("anthropic", "claude-opus-5-5");
+    const p = defaultPrices("anthropic", "claude-opus-5-6");
     // 1M input of which 200k cached and 100k written; 100k output.
     expect(costOf(p, { input: 1_000_000, cached: 200_000, write: 100_000, output: 100_000 })).toBeCloseTo(0.7 * 4 + 0.2 * 0.2 + 0.1 * 5 + 0.1 * 20, 6);
   });
@@ -74,7 +74,7 @@ describe("routing helpers", () => {
 
 describe("manifest", () => {
   it("points events at the bot's own URL and opens Slack's create page", () => {
-    const m = buildManifest({ slug: "opus", display_name: "Opus", model: "claude-opus-5-5" }, "https://hub.example.com/ai/slack/opus");
+    const m = buildManifest({ slug: "opus", display_name: "Opus", model: "claude-opus-5-6" }, "https://hub.example.com/ai/slack/opus");
     expect(m.settings.event_subscriptions.request_url).toBe("https://hub.example.com/ai/slack/opus");
     expect(m.features.bot_user.display_name).toBe("opus");
     expect(m.oauth_config.scopes.bot).toContain("im:history");

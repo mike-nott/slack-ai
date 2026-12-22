@@ -146,7 +146,7 @@ export function adminPage(o: AdminPageOptions): string {
         <label class="f">Provider<select name="provider" required></select></label>
       </div>
       <div class="row">
-        <label class="f">Model<input name="model" list="modelList" placeholder="e.g. claude-opus-5-5" required></label>
+        <label class="f">Model<input name="model" list="modelList" placeholder="e.g. claude-opus-5-6" required></label>
         <datalist id="modelList"></datalist>
         <label class="f sm">Effort<select name="effort"><option value="auto">Model default</option><option>low</option><option>medium</option><option>high</option><option>xhigh</option><option>max</option></select></label>
         <button type="button" class="btn ghost" id="loadModels" style="align-self:flex-end">Load models</button>

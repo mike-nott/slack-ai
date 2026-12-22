@@ -1,15 +1,17 @@
 /**
  * Token prices and cost maths. Each bot stores its own prices (editable on the admin
  * page); this table only pre-fills them for models we know. USD per million tokens.
- * Checked 8 December 2026 against each provider's published pricing.
+ * Checked 8 December 2026 against each provider's published pricing (Claude: 22 December 2026).
  */
 
 import type { Prices, Provider } from "../types";
 
 export const KNOWN_PRICES: Record<string, Prices> = {
   // Anthropic: cache reads $0.20; 5-minute cache writes at 1.25x input.
+  "claude-opus-5-6": { input: 4, cached: 0.2, write: 5, output: 20 },
   "claude-opus-5-5": { input: 4, cached: 0.2, write: 5, output: 20 },
   "claude-fable-5-2": { input: 8, cached: 0.2, write: 10, output: 40 },
+  "claude-sonnet-5-6": { input: 2, cached: 0.1, write: 2.5, output: 10 },
   "claude-sonnet-5-5": { input: 2, cached: 0.1, write: 2.5, output: 10 },
   // OpenAI GPT-6.2 (launched 17 November 2026).
   "gpt-6.2-astra": { input: 8, cached: 0.4, write: 0, output: 40 },
